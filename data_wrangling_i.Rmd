@@ -1,0 +1,60 @@
+---
+title: "dataimport"
+output: github_document
+date: "2025-09-16"
+---
+
+```{r}
+library(tidyverse)
+```
+
+let's import a dataset.
+
+```{r}
+litters_df = 
+  read_csv(file = "./data/FAS_litters.csv")
+```
+
+look at your data
+
+```{r}
+names(litters_df)
+```
+
+udpate the names in `litters_df`
+
+```{r}
+litters_df = 
+  janitor::clean_names(litters_df)
+```
+
+look at the data
+
+```{r}
+litters_df
+```
+
+sometimes skimming data is neat
+
+```{r}
+skimr::skim(litters_df)
+```
+
+## fix the missingness
+
+```{r}
+litters_df = 
+  read_csv("data/FAS_litters.csv",na = c("NA","."," "),skip = 7)
+```
+```{r}
+pups_df = 
+  read_csv(
+    "data/FAS_pups.csv",
+    skip = 3,
+    na = c("NA","."," ")
+  )
+
+pups_df = 
+  janitor::clean_names(pups_df)
+```
+
